@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<launch>
+    <!-- 参数文件路径 -->
+    <arg name="params_file" default="$(find sampler_rosbag)/config/params.yaml"/>
+    
+    <!-- 加载参数 -->
+    <rosparam command="load" file="$(arg params_file)" ns="sampler_rosbag"/>
+    
+    <!-- 启动采集节点 -->
+    <node pkg="sampler_rosbag" type="sampler_node" name="sampler_rosbag" output="screen">
+        <!-- 重映射私有参数命名空间 -->
+        <rosparam command="load" file="$(arg params_file)"/>
+    </node>
+</launch>
+

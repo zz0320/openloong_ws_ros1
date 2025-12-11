@@ -1,0 +1,9 @@
+# Python dependencies for sampler_rosbag (ROS1 Noetic)
+
+# WebSocket support
+websockets>=10.0
+
+# ROS1 Python bindings (usually installed with ROS)
+# rospy
+# rospkg
+

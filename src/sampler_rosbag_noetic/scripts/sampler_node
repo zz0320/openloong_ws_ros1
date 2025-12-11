@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+"""
+采集服务启动脚本
+"""
+
+from sampler_rosbag.main import main
+
+if __name__ == '__main__':
+    main()
+

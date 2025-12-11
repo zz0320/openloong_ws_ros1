@@ -1,0 +1,31 @@
+# ROS1 catkin build artifacts
+build/
+devel/
+install/
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+*.egg
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ROS bags (if you don't want to track them)
+# *.bag
+

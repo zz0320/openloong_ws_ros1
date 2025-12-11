@@ -1,0 +1,92 @@
+# sampler_rosbag ROS1 Noetic 参数文件
+# 清晰的两模块配置架构（无GMSL）
+
+# ========== 存储配置 ==========
+data_storage_root: "/tmp/data_storage"
+temp_folder: "/tmp/ros_bags"
+camera_save_root: "camera"
+depth_output_dir: "depth"
+
+# ========== WebSocket 配置 ==========
+websocket_port: 10780
+
+# ========== 协议配置 ==========
+openloong_cmd_ver: "2.0.0"
+data_format: "COMMON_V2"
+model: "QINGLONG_HAND"
+
+# ==================================================================
+# 模块 1: ROS1 非图像话题（关节数据等）
+# ==================================================================
+ros1_topics:
+  names:
+    # 关节状态话题 (7个部件)
+    - "/astribot_chassis/joint_space_states"
+    - "/astribot_torso/joint_space_states"
+    - "/astribot_arm_left/joint_space_states"
+    - "/astribot_gripper_left/joint_space_states"
+    - "/astribot_arm_right/joint_space_states"
+    - "/astribot_gripper_right/joint_space_states"
+    - "/astribot_head/joint_space_states"
+    # 关节指令话题 (7个部件)
+    - "/astribot_chassis/joint_space_command"
+    - "/astribot_torso/joint_space_command"
+    - "/astribot_arm_left/joint_space_command"
+    - "/astribot_gripper_left/joint_space_command"
+    - "/astribot_arm_right/joint_space_command"
+    - "/astribot_gripper_right/joint_space_command"
+    - "/astribot_head/joint_space_command"
+    # 笛卡尔空间位姿指令话题
+    - "/astribot/pose_command_array"
+
+  # 对应频率: 关节状态500Hz, 关节指令500Hz, 位姿指令100Hz
+  fpses: [250, 250, 250, 250, 250, 250, 250, 250, 250, 250, 250, 250, 250, 250, 250]
+
+# ==================================================================
+# 模块 2: ROS1 图像话题（RGB + 深度）
+# ==================================================================
+enable_ros1_cameras: true        # 是否启用相机模块
+
+# ROS1 相机配置列表 (与 save_data_server_abs.py 对应)
+ros1_cameras:
+  names: ["head", "hand_left", "hand_right", "head_stereo", "torso"]
+  rgb_topics:
+    - "/astribot_camera/head_rgbd/color_compress/compressed"
+    - "/astribot_camera/left_wrist_rgbd/color_compress/compressed"
+    - "/astribot_camera/right_wrist_rgbd/color_compress/compressed"
+    - "/astribot_camera/head_stereo/color_compress/compressed"
+    - "/astribot_camera/torso_rgbd/color_compress/compressed"
+  depth_topics:
+    - "/astribot_camera/head_rgbd/depth_compress"   # 仅head_rgbd有深度
+  fpses: [30, 30, 30, 30, 30]
+  enable_previews: [true, true, true, false, false]  # 是否启用预览
+
+# ==================================================================
+# 配置说明
+# ==================================================================
+# 
+# 【模块 1+2: ROS1 话题（非图像 + 图像）】
+# - 所有 ROS1 话题统一录制到 ROS bag 文件中
+# - 包括：
+#   * 非图像话题：关节数据、控制指令等
+#   * RGB 话题：CompressedImage（支持预览）
+#   * Depth 话题：Image（不预览，只录制）
+# - 通过 enable_ros1_cameras 控制是否启用相机话题
+# 
+# 数据流总结：
+#   ROS1 → bag 文件（包含所有话题）
+# 
+# ==================================================================
+# 典型使用场景
+# ==================================================================
+# 
+# 场景 1: 仅录制关节数据
+#   enable_ros1_cameras: false
+#   输出: ROS bag（包含 driver_pvt、end_pos）
+# 
+# 场景 2: 录制关节数据 + 相机数据
+#   enable_ros1_cameras: true
+#   输出: ROS bag（关节数据 + RGB 话题 + Depth 话题）
+# 
+# ==================================================================
+
